@@ -765,12 +765,43 @@
                           ],
                           "bedrock:at": "./wml2:censoredReason/@xlink:href",
                           "bedrock:decode": "text"
+                        },
+                        "censoringLimit": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "value": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "bedrock:at": "./swe:value",
+                              "bedrock:decode": "number"
+                            },
+                            "uom": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "bedrock:at": "./swe:uom/@code",
+                              "bedrock:decode": "text"
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "uom"
+                          ],
+                          "additionalProperties": false,
+                          "bedrock:at": "./wml2:qualifier/swe:Quantity[@definition='urn:bro:gld:PointMetadata:censoringLimitvalue']"
                         }
                       },
                       "required": [
                         "qualifier",
                         "interpolationType",
-                        "censoredReason"
+                        "censoredReason",
+                        "censoringLimit"
                       ],
                       "additionalProperties": false,
                       "bedrock:at": "./wml2:metadata/wml2:TVPMeasurementMetadata"

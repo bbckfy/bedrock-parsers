@@ -193,3 +193,13 @@ create table if not exists gld_constraint (
   primary key (object_hash, observation_index, point_index, qualifier_index),
   foreign key (object_hash, observation_index, point_index, qualifier_index) references gld_qualifier (object_hash, observation_index, point_index, qualifier_index)
 );
+
+create table if not exists gld_censoring_limit (
+  object_hash text not null,
+  observation_index integer not null,
+  point_index integer not null,
+  value double precision,
+  uom text,
+  primary key (object_hash, observation_index, point_index),
+  foreign key (object_hash, observation_index, point_index) references gld_point_metadata (object_hash, observation_index, point_index)
+);

@@ -13,6 +13,8 @@ the path of their names in the parsed object
 - `elements`: the concrete element (`prefix:Name`) BRO puts in a slot the XSD leaves
   open (an abstract head, `xs:any`, an untyped element). The object property is read as that
   element, like a GML property is read as the object it wraps.
+- `quantities`: the value and unit of a SWE Quantity with a particular definition
+  in a repeated slot, read as a separate object property.
 - `decodes`: the `bedrock:decode` of an untyped leaf.
 - `ids`: elements whose `gml:id` BRO registers as an identifier, read into an `id`
   object property. Most `gml:id`s are document-local labels.
@@ -30,11 +32,55 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from .rules.columns import Record
+from .rules.columns import SWE, Record
 from .rules.property import unwrap
 from .walk import Element
 
-SECTIONS = ("records", "elements", "decodes", "ids", "required", "notUsed")
+SECTIONS = (
+    "records",
+    "elements",
+    "quantities",
+    "decodes",
+    "ids",
+    "required",
+    "notUsed",
+)
+
+
+def quantity(
+    parent: Element, path: str, name: str, slot: str, definition: str
+) -> Element:
+    """One optional quantity alongside the other contents of a repeated slot."""
+    for child in parent.children:
+        if child.name != slot or not child.repeats:
+            continue
+        for inner in child.children:
+            if inner.clark != f"{{{SWE}}}Quantity":
+                continue
+            fields = {field.name: field for field in inner.children}
+            uom = fields.get("uom")
+            if not (
+                uom
+                and "code" in uom.attributes
+                and "value" in fields
+                and "definition" in inner.attributes
+            ):
+                raise ValueError(f"{path}.{slot}: unexpected swe:Quantity structure")
+            if not definition or "'" in definition:
+                raise ValueError(f"{path}.{slot}: invalid quantity definition")
+            return Element(
+                name=slot,
+                namespace=child.namespace,
+                min_occurs=0,
+                max_occurs=1,
+                object_name=name,
+                step=f"/{inner.clark}[@definition='{definition}']",
+                children=[
+                    fields["value"],
+                    replace(uom, min_occurs=0, decode="text", step="/@code"),
+                ],
+            )
+    raise ValueError(f"{path}.{slot}: no repeated slot for swe:Quantity")
 
 
 @dataclass(frozen=True)
@@ -43,6 +89,7 @@ class Patch:
 
     record: Record | None = None
     element: str | None = None
+    quantities: dict[str, dict[str, str]] = field(default_factory=dict)
     decode: str | None = None
     id: bool = False
     required: bool = False
@@ -88,6 +135,8 @@ class Supplement:
             )
         for path, element in object_properties("elements").items():
             patch(path, element=element)
+        for path, quantities in object_properties("quantities").items():
+            patch(path, quantities=quantities)
         for path, decode in object_properties("decodes").items():
             patch(path, decode=decode)
         for path in object_properties("ids"):
@@ -127,6 +176,8 @@ class Supplement:
             if patch.record is not None and element.decoder is None:
                 raise ValueError(f"{path}: a record for what is not a DataArray")
             element.read_id = patch.id
+            for name, spec in patch.quantities.items():
+                element.children.append(quantity(element, path, name, **spec))
             if patch.required:
                 if element.min_occurs or element.nillable:
                     raise ValueError(

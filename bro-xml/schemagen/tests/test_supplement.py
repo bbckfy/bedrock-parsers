@@ -3,7 +3,7 @@
 import pytest
 from bro_xml_schemagen import Supplement, object_schema
 
-from .xsd import gml_root, root
+from .xsd import gml_root, root, swe_root
 
 LAYER = """
 <xs:complexType name="Layer">
@@ -70,6 +70,45 @@ def test_an_element_takes_the_alternative_as_walked_in_place():
     qualifier = schema["properties"]["qualifier"]
     assert qualifier["bedrock:at"] == "./t:qualifier/t:Category"
     assert qualifier["properties"]["quality"]["bedrock:decode"] == "text"
+
+
+QUANTITIES = cited(
+    "quantities",
+    {"metadata": {"limit": {"slot": "qualifier", "definition": "urn:test:limit"}}},
+)
+
+
+def test_a_quantity_reads_the_value_and_unit_of_one_definition_in_a_repeated_slot():
+    schema = supplemented(
+        swe_root(
+            """
+            <xs:element name="metadata">
+              <xs:complexType><xs:sequence>
+                <xs:element name="qualifier" maxOccurs="unbounded">
+                  <xs:complexType><xs:choice>
+                    <xs:element ref="swe:Quantity"/>
+                    <xs:element name="Category" type="xs:string"/>
+                  </xs:choice></xs:complexType>
+                </xs:element>
+              </xs:sequence></xs:complexType>
+            </xs:element>"""
+        ),
+        QUANTITIES,
+    )
+
+    limit = schema["properties"]["metadata"]["properties"]["limit"]
+    assert limit["type"] == ["object", "null"]
+    assert (
+        limit["bedrock:at"]
+        == "./t:qualifier/swe:Quantity[@definition='urn:test:limit']"
+    )
+    assert limit["properties"]["value"]["type"] == ["number", "null"]
+    assert limit["properties"]["uom"]["bedrock:at"] == "./swe:uom/@code"
+
+
+def test_a_quantity_without_a_matching_slot_is_an_error():
+    with pytest.raises(ValueError, match="metadata.qualifier"):
+        supplemented(root('<xs:element name="metadata" type="xs:string"/>'), QUANTITIES)
 
 
 def test_a_decode_types_an_untyped_leaf():

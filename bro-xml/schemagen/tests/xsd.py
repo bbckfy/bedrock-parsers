@@ -103,10 +103,21 @@ GML = f"""<?xml version="1.0" encoding="UTF-8"?>
 
 SWE_NS = "http://www.opengis.net/swe/2.0"
 
-# SWE's DataArray, in miniature: a CSV block with its encoding.
+# SWE's Quantity and DataArray, in miniature.
 SWE = f"""<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:swe="{SWE_NS}"
     targetNamespace="{SWE_NS}" elementFormDefault="qualified">
+  <xs:element name="Quantity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="uom">
+          <xs:complexType><xs:attribute name="code" type="xs:string"/></xs:complexType>
+        </xs:element>
+        <xs:element name="value" type="xs:double" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="definition" type="xs:anyURI"/>
+    </xs:complexType>
+  </xs:element>
   <xs:complexType name="EncodedValuesPropertyType" mixed="true">
     <xs:sequence><xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
   </xs:complexType>

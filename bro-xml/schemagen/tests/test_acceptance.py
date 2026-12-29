@@ -98,6 +98,13 @@ class RecordingParser(Parser):
         self.read_paths: set[str] = set()
         self.read_attributes: set[tuple[str, str]] = set()
 
+    def first(self, node, query: str):
+        found = super().first(node, query)
+        # A quantity's definition selects the node in its XPath, so text() never sees it.
+        if found is not None and "[@definition=" in query:
+            self.read_attributes.add((found.getroottree().getpath(found), "definition"))
+        return found
+
     def text(self, node):
         if getattr(node, "is_attribute", False):
             owner = node.getparent()

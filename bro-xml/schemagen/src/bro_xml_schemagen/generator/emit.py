@@ -88,6 +88,8 @@ def builtin_decode(element: Element) -> str:
 def object_property_name(element: Element) -> str:
     """The output key: the local name in camelCase, a leading acronym lowercased whole
     (`NITGCode` → `nitgCode`)."""
+    if element.object_name is not None:
+        return element.object_name
     local = re.sub(
         r"^[A-Z]+(?=[A-Z][a-z0-9])", lambda m: m.group(0).lower(), element.name
     )

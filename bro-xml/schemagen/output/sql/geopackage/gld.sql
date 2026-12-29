@@ -215,3 +215,16 @@ create table if not exists gld_constraint (
 );
 insert or ignore into gpkg_contents (table_name, data_type, identifier, description, srs_id)
 values ('gld_constraint', 'attributes', 'gld_constraint', '', 0);
+
+create table if not exists gld_censoring_limit (
+  fid INTEGER not null primary key,
+  object_hash TEXT not null,
+  observation_index MEDIUMINT not null,
+  point_index MEDIUMINT not null,
+  value DOUBLE,
+  uom TEXT,
+  unique (object_hash, observation_index, point_index),
+  foreign key (object_hash, observation_index, point_index) references gld_point_metadata (object_hash, observation_index, point_index)
+);
+insert or ignore into gpkg_contents (table_name, data_type, identifier, description, srs_id)
+values ('gld_censoring_limit', 'attributes', 'gld_censoring_limit', '', 0);

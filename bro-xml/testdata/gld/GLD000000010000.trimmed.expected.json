@@ -88,7 +88,8 @@
                 }
               ],
               "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
-              "censoredReason": null
+              "censoredReason": null,
+              "censoringLimit": null
             }
           },
           {
@@ -108,7 +109,8 @@
                 }
               ],
               "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
-              "censoredReason": null
+              "censoredReason": null,
+              "censoringLimit": null
             }
           },
           {
@@ -128,7 +130,8 @@
                 }
               ],
               "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
-              "censoredReason": null
+              "censoredReason": null,
+              "censoringLimit": null
             }
           },
           {
@@ -148,7 +151,8 @@
                 }
               ],
               "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
-              "censoredReason": null
+              "censoredReason": null,
+              "censoringLimit": null
             }
           },
           {
@@ -168,7 +172,8 @@
                 }
               ],
               "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
-              "censoredReason": null
+              "censoredReason": null,
+              "censoringLimit": null
             }
           }
         ]

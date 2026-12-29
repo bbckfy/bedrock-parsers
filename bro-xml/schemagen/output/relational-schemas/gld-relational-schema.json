@@ -243,6 +243,21 @@
       "foreignKeys": [
         {"columns": ["object_hash", "observation_index", "point_index", "qualifier_index"], "references": {"table": "gld_qualifier", "columns": ["object_hash", "observation_index", "point_index", "qualifier_index"]}}
       ]
+    },
+    {
+      "name": "gld_censoring_limit",
+      "objectPath": "/censoringLimit",
+      "columns": [
+        {"name": "object_hash", "type": "string", "nullable": false, "minLength": 64, "maxLength": 64},
+        {"name": "observation_index", "type": "int32", "nullable": false},
+        {"name": "point_index", "type": "int32", "nullable": false},
+        {"name": "value", "type": "float64", "objectPath": "/value"},
+        {"name": "uom", "type": "string", "objectPath": "/uom"}
+      ],
+      "primaryKey": ["object_hash", "observation_index", "point_index"],
+      "foreignKeys": [
+        {"columns": ["object_hash", "observation_index", "point_index"], "references": {"table": "gld_point_metadata", "columns": ["object_hash", "observation_index", "point_index"]}}
+      ]
     }
   ]
 }

@@ -73,6 +73,11 @@ cpt object                             the object for one CPT
 - `timePosition` is text, not a date. GML also allows a URI and a number there. The same holds
   for every other GML time, such as `beginPosition` and `endPosition` in GLD. Only the `time` of each measurement
   in GLD is a date with a time, because BRO's catalogue says so.
+- In a GLD a water level outside the measuring range has a `null` value. Its `metadata.censoredReason`
+  says whether the level is above or below `metadata.censoringLimit`, for example
+  `{"value": -2.56, "uom": "m"}` in metres relative to NAP. The limit is `null` for an ordinary measurement.
+  IMBRO/A can give a limit without a numeric value. See the
+  [GLD catalogue, §§5.3.11.2–3](https://docs.geostandaarden.nl/bro/gld/#x5-3-11-2-censuurreden).
 - What the parser could not read in the file is not in the object. The parser returns those
   [warnings](bro-keywords.md#warnings) next to it.
 
@@ -91,5 +96,3 @@ This holds for every BRO registration type, unless a point names one.
 - **The structure of open content**, where the XSD allows any XML. It is read as one text, unless the supplement
   says which element it holds. In a CPT, open content only occurs inside lists that are empty in every test
   document.
-- **In a GLD, the limit of a measurement** that is outside the range of the sensor. This is a mistake that we
-  still have to fix ([issue 2](https://github.com/bedrock-engineer/bedrock-parsers/issues/2)).

@@ -1,0 +1,99 @@
+{
+  "registrationObject": "GLD_O",
+  "broId": "GLD000000015120",
+  "deliveryAccountableParty": "27364178",
+  "objectIdAccountableParty": null,
+  "deliveryResponsibleParty": null,
+  "qualityRegime": "IMBRO",
+  "registrationHistory": {
+    "objectRegistrationTime": "2022-06-24T08:05:36+02:00",
+    "registrationStatus": {"code": "aangevuld", "codeSpace": "urn:bro:RegistrationStatus"},
+    "latestAdditionTime": "2022-09-16T07:59:16+02:00",
+    "registrationCompletionTime": null,
+    "corrected": false,
+    "latestCorrectionTime": null,
+    "underReview": false,
+    "underReviewTime": null,
+    "deregistered": false,
+    "deregistrationTime": null,
+    "reregistered": false,
+    "reregistrationTime": null
+  },
+  "researchFirstDate": "2019-07-19",
+  "researchLastDate": "2021-12-23",
+  "groundwaterMonitoringNet": [
+    {"broId": "GMN000000000363"}
+  ],
+  "monitoringPoint": {"broId": "GMW000000059686", "tubeNumber": 1},
+  "observation": [
+    {
+      "id": "obs_382da916ef9349b9ae3f826449495864",
+      "type": "http://www.opengis.net/def/observationType/waterml/2.0/MeasurementTimeseriesTVPObservation",
+      "metadata": {
+        "contact": [
+          {"organisationName": null, "role": "principalInvestigator"}
+        ],
+        "dateStamp": {"date": "2020-09-07", "dateTime": null},
+        "status": "urn:bro:gld:StatusCode:voorlopig",
+        "parameter": [
+          {
+            "name": "urn:bro:gld:ObservationMetadata:observationType",
+            "value": {"code": "reguliereMeting", "codeSpace": "urn:bro:gld:ObservationType"}
+          }
+        ]
+      },
+      "relatedObservation": [],
+      "phenomenonTime": {"beginPosition": "2019-07-19", "endPosition": "2020-09-07"},
+      "resultTime": {"timePosition": "2020-09-07T20:00:00+02:00"},
+      "validTime": null,
+      "procedure": {
+        "id": "ob_prc_382da916ef9349b9ae3f826449495864",
+        "processType": "http://www.opengis.net/def/waterml/2.0/processType/Algorithm",
+        "processReference": "urn:bro:gld:ProcessReference:RWSgwmon",
+        "parameter": [
+          {
+            "name": "urn:bro:gld:ObservationProcess:airPressureCompensationType",
+            "value": {"code": "KNMImeting", "codeSpace": "urn:bro:gld:AirPressureCompensationType"}
+          },
+          {
+            "name": "urn:bro:gld:ObservationProcess:evaluationProcedure",
+            "value": {"code": "oordeelDeskundige", "codeSpace": "urn:bro:gld:EvaluationProcedure"}
+          },
+          {
+            "name": "urn:bro:gld:ObservationProcess:measurementInstrumentType",
+            "value": {"code": "druksensor", "codeSpace": "urn:bro:gld:MeasurementInstrumentType"}
+          }
+        ]
+      },
+      "parameter": [],
+      "observedProperty": null,
+      "featureOfInterest": null,
+      "result": {
+        "id": "ts_382da916ef9349b9ae3f826449495864",
+        "point": [
+          {
+            "time": "2020-04-19T21:00:00+02:00",
+            "value": null,
+            "metadata": {
+              "qualifier": [
+                {
+                  "identifier": null,
+                  "label": null,
+                  "description": null,
+                  "quality": [],
+                  "nilValues": null,
+                  "codeSpace": "urn:bro:gld:StatusQualityControl",
+                  "constraint": null,
+                  "value": "afgekeurd"
+                }
+              ],
+              "interpolationType": "http://www.opengis.net/def/waterml/2.0/interpolationType/Discontinuous",
+              "censoredReason": "http://www.opengis.net/def/nil/OGC/0/BelowDetectionRange",
+              "censoringLimit": {"value": -2.56, "uom": "m"}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

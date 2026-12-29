@@ -78,6 +78,8 @@ class Element:
     """Read the element with this `bedrock:decoder`, from its parent node."""
 
     # Set by the supplement.
+    object_name: str | None = None
+    """An explicit object property name when one XML slot supplies several properties."""
     record: Record | None = None
     """The SWE record of a DataArray (a CSV block): its columns."""
     read_id: bool = False

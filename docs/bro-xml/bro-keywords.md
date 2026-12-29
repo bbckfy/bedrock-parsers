@@ -219,7 +219,7 @@ A warning says what is wrong, the text it is about, and where that is in the fil
 
 ```
 Failed to parse date value: "late" at wellHistory/intermediateEvent[3]/eventDate
-Element not read: 2943 times, the first is "-2.560" at observation[2]/…/qualifier[2]
+Element not read: 3 times, the first is "unknown" at observation[2]/…/qualifier[2]
 ```
 
 - **The path** has the local names of the elements, from the element where the parser started. An element that

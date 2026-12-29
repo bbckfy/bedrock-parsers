@@ -83,6 +83,7 @@ about, and gives the `source` that says so:
 |---|---|
 | `records` | The SWE record of each CSV block: its columns, with their types and units. The XSD only says that there is a block |
 | `elements` | Which element BRO puts in a place that the XSD leaves open, such as `gml:TimeInstant` |
+| `quantities` | Which `swe:Quantity` in a repeated slot to read by its `definition`. In GLD the same `qualifier` slot holds the status as a category and the censoring limit as a quantity with a value and unit |
 | `decodes` | How to read a value that has no type in the XSD |
 | `ids` | Which elements have a `gml:id` that BRO registers. It becomes an object property `id` |
 | `required` | Object properties that the XSD lets be absent, but that BRO requires, such as the location of a GMW. A parser refuses a file without one |
