@@ -19,7 +19,7 @@ lists the recipes:
 |---|---|
 | `just test` | Runs every test |
 | `just lint`, `just format` | Checks or fixes the code style |
-| `just schemas [types]` | Generates the object schemas, relational schemas and SQL of every BRO type, or only of some: `just schemas cpt`. Copies them to the parsers |
+| `just schemas [types]` | Generates the object schemas, relational schemas and SQL of every BRO registration type, or only of some: `just schemas cpt`. Copies them to the parsers |
 | `just relational-schemas [types]` | The same, without the object schemas |
 | `just refcodes` | Downloads the code lists that the object schemas name, from BRO's refcodes API |
 | `just expected [types]` | Rewrites the expected output of every test document. It records what the parser does, right or wrong, so read the diff before you commit it |

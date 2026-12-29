@@ -78,7 +78,7 @@ Only BRO-XML, for CPT, BHR-GT, BHR-G, GMW, GMN, GLD, GAR and FRD:
 There are two marimo notebooks in `bro-xml/notebooks/`:
 
 - `bro_xml_to_tables_mo.py` shows how to use the Python package: from one CPT, as an object and as tables, to a
-  DuckDB database with the test files of every BRO type, on a map.
+  DuckDB database with the test files of every BRO registration type, on a map.
 - `bro_xml_parser_vs_pdok_gpkg_mo.py` checks that our tables have every column of the GeoPackages that PDOK publishes. It
   needs those files.
 
